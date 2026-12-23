@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #faf6f0;
+  --color-linen: #f2eae0;
+  --color-ivory: #fffdf9;
+  --color-taupe-deep: #5a4638;
+  --color-taupe-mid: #75655b;
+  --color-ink: #2c221d;
+  --color-blush: #c98f94;
+  --color-hairline: #ddd1c4;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-nav: "Jost", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg-cream: #faf6f0;
+  --bg-linen: #f2eae0;
+  --surface-ivory: #fffdf9;
+  --taupe-deep: #5a4638;
+  --taupe-mid: #75655b;
+  --ink: #2c221d;
+  --blush: #c98f94;
+  --hairline: #ddd1c4;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+@layer components {
+  .font-editorial {
+    font-family: var(--font-serif);
+  }
+
+  .font-nav {
+    font-family: var(--font-nav);
+  }
+
+  .wrap-anywhere {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  /* QQ Nails-inspired thin-bordered pill button on dark taupe surfaces */
+  .btn-pill-on-dark {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(250, 246, 240, 0.65);
+    color: var(--bg-cream);
+    font-family: var(--font-nav);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    background: transparent;
+    overflow: hidden;
+    transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, transform 0.28s ease;
+    z-index: 0;
+  }
+
+  .btn-pill-on-dark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--bg-cream);
+    transform: translateY(102%);
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: -1;
+  }
+
+  .btn-pill-on-dark:hover {
+    color: var(--ink);
+    border-color: var(--bg-cream);
+    transform: translateY(-1px);
+  }
+
+  .btn-pill-on-dark:hover::before {
+    transform: translateY(0);
+  }
+
+  /* Thin-bordered pill button on light cream/linen surfaces */
+  .btn-pill-on-light {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid var(--taupe-deep);
+    color: var(--ink);
+    font-family: var(--font-nav);
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    background: transparent;
+    overflow: hidden;
+    transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s ease;
+    z-index: 0;
+  }
+
+  .btn-pill-on-light::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--taupe-deep);
+    transform: translateY(102%);
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: -1;
+  }
+
+  .btn-pill-on-light:hover {
+    color: var(--bg-cream);
+    transform: translateY(-1px);
+  }
+
+  .btn-pill-on-light:hover::before {
+    transform: translateY(0);
+  }
+
+  /* Solid mocha-taupe pill button */
+  .btn-solid-taupe {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border-radius: 9999px;
+    background-color: var(--taupe-deep);
+    color: var(--bg-cream);
+    font-family: var(--font-nav);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    box-shadow: 0 10px 24px rgba(90, 70, 56, 0.18);
+    transition: background-color 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+  }
+
+  .btn-solid-taupe:hover {
+    background-color: #46362b;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(90, 70, 56, 0.26);
+  }
+
+  /* Editorial nav link with 2D animated underline */
+  .nav-link-2d {
+    position: relative;
+    font-family: var(--font-nav);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: var(--taupe-mid);
+    padding-bottom: 4px;
+    transition: color 0.25s ease;
+  }
+
+  .nav-link-2d::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--taupe-deep);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-link-2d:hover {
+    color: var(--ink);
+  }
+
+  .nav-link-2d:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Clean editorial ivory card with soft 2D hover elevation */
+  .editorial-card {
+    background: var(--surface-ivory);
+    border: 1px solid #e4d8ca;
+    box-shadow: 0 10px 30px rgba(90, 70, 56, 0.05);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+
+  .editorial-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--blush);
+    box-shadow: 0 18px 40px rgba(90, 70, 56, 0.1);
+  }
+
+  /* Hairline divider animated by GSAP */
+  .hairline-draw {
+    height: 1px;
+    background-color: var(--hairline);
+    transform-origin: left center;
+  }
+
+  /* 2D Ken Burns slideshow crossfade */
+  .hero-photo-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1);
+    transition: opacity 1.15s ease-in-out, transform 6.8s ease-out;
+    will-change: opacity, transform;
+  }
+
+  .hero-photo-slide.is-active {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-photo-slide,
+  .btn-pill-on-dark,
+  .btn-pill-on-dark::before,
+  .btn-pill-on-light,
+  .btn-pill-on-light::before,
+  .btn-solid-taupe,
+  .nav-link-2d::after,
+  .editorial-card {
+    transition-duration: 0.01ms !important;
+  }
+  .hero-photo-slide.is-active {
+    transform: scale(1);
+  }
+}
